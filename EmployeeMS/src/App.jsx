@@ -5,6 +5,7 @@ import Home from "./components/Home";
 import Employee from "./components/Employee";
 import Category from "./components/Category";
 import Profile from "./components/Profile";
+import AddCategory from "./components/AddCategory";
 
 function App() {
   return (
@@ -22,7 +23,7 @@ function App() {
           <Route path="/dashbord/employee" element={<Employee />} />
           <Route path="/dashbord/category" element={<Category />} />
           <Route path="/dashbord/profile" element={<Profile />} />
-
+          <Route path="/dashbord/add_category" element={<AddCategory />} />
         </Route>
 
       </Routes>

@@ -16,7 +16,7 @@ axios.defaults.withCredentials=true;
         axios.post('http://localhost:3001/auth/adminlogin',value)
         .then(result => {
             if(result.data.loginStatus){
-            navigate("/dashbored")
+            navigate("/dashbord")
          }else{
          setError(result.data.Error)
          }
