@@ -1,15 +1,33 @@
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./components/Login";
+import Dashbord from "./components/Dashbord";
+import Home from "./components/Home";
+import Employee from "./components/Employee";
+import Category from "./components/Category";
+import Profile from "./components/Profile";
 
-import './App.css'
-
-import 'bootstrap/dist/css/bootstrap.min.css';
-import Login from './components/Login';
 function App() {
-
-
   return (
- <div> <Login/></div>
- 
-  )
+    <BrowserRouter>
+      <Routes>
+
+        {/* Default route */}
+        <Route path="/" element={<Navigate to="/adminLogin" />} />
+
+        <Route path="/adminLogin" element={<Login />} />
+
+        <Route path="/dashbord" element={<Dashbord />}>
+
+          <Route path="" element={<Home />} />
+          <Route path="/dashbord/employee" element={<Employee />} />
+          <Route path="/dashbord/category" element={<Category />} />
+          <Route path="/dashbord/profile" element={<Profile />} />
+
+        </Route>
+
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;
