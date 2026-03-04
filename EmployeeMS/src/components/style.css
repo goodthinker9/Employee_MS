@@ -92,3 +92,98 @@
         max-width: 720px;
     }
 }
+
+/* Add Employee Page Styling */
+.addEmployeePage {
+    background-image: linear-gradient(rgba(11, 11, 11, 0.5), rgba(10, 10, 10, 0.5)),
+                      url('/images/images two.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding: 48px 16px;
+}
+
+.addEmployeeForm {
+    background-color: rgba(1, 32, 93, 0.65);
+    color: #ffffff;
+    max-width: 560px;
+    width: 100%;
+    margin: 48px auto;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.addEmployeeForm h2 {
+    margin: 0 0 16px 0;
+    font-size: 1.5rem;
+    text-align: center;
+    color: #ffffff;
+}
+
+.addEmployeeForm label {
+    font-size: 0.9rem;
+    color: #e6eefc;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.addEmployeeForm input[type="text"],
+.addEmployeeForm input[type="email"],
+.addEmployeeForm input[type="password"],
+.addEmployeeForm input[type="file"],
+.addEmployeeForm select {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 6px 0;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.addEmployeeForm input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.addEmployeeForm input[type="file"] {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.addEmployeeForm select option {
+    background-color: #012c5d;
+    color: #ffffff;
+}
+
+.addEmployeeForm button {
+    padding: 12px 16px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: none;
+    background: #039c31;
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.addEmployeeForm button:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .addEmployeeForm {
+        margin: 24px;
+        padding: 18px;
+        max-width: calc(100% - 48px);
+    }
+}
