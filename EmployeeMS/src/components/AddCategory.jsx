@@ -2,6 +2,8 @@ import axios from 'axios'
 import React from 'react'
 import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
+import './style.css'
+
 function AddCategory() {
 
     const [category,setCategory]=useState()
@@ -19,17 +21,17 @@ function AddCategory() {
         .catch(err=>console.log(err))
     }
   return (
-    <div className='d-flex justify-content-center align-items-center h-75 '>
-        <div className='p-3 rounded w-25 border  '>
-            <h2>Add category</h2>
+    <div className='addCategoryPage'>
+        <div className='addCategoryForm'>
+            <h2>Add Category</h2>
             <form onSubmit={handleSubmit}>
                 <div>
                     <label htmlFor="category"><strong>Category:</strong></label>
-                    <input type="text" name='category' autoComplete='off' placeholder='enter category' onChange ={(e)=>{
+                    <input type="text" name='category' autoComplete='off' placeholder='Enter category' onChange ={(e)=>{
                         setCategory(e.target.value)
-                    }}className='form-control rounded-0'/>
+                    }} />
                 </div>
-               <button className='btn btn-success w-100 rounded-0 mb-2'>Add Category</button>
+               <button className='btn'>Add Category</button>
             </form>
         </div>
     </div>

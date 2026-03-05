@@ -30,16 +30,16 @@ function AddEmployee() {
 
     const handleSubmit = (e) => {
         e.preventDefault()
-        // const formData = new FormData()
-        // formData.append('name', employee.name)
-        // formData.append('email', employee.email)
-        // formData.append('password', employee.password)
-        // formData.append('salary', employee.salary)
-        // formData.append('address', employee.address)
-        // formData.append('category', employee.category)
-        // formData.append('image', employee.image)
+        const formData = new FormData()
+        formData.append('name', employee.name)
+        formData.append('email', employee.email)
+        formData.append('password', employee.password)
+        formData.append('salary', employee.salary)
+        formData.append('address', employee.address)
+        formData.append('image', employee.image)
+        formData.append('category_id', employee.category_id)
 
-        axios.post('http://localhost:3001/auth/add_employee', employee)
+        axios.post('http://localhost:3001/auth/add_employee', formData)
             .then(result => {
                 if (result.data.Status) {
                     navigate('/dashbord/employee')
@@ -98,7 +98,9 @@ function AddEmployee() {
                     </div>
                     <div>
                         <label htmlFor="image"><strong>Select Image:</strong></label>
-                        <input type="file" name='image' onChange={(e) => {
+                        <input type="file" 
+                        id='inputGroupFile01'
+                        name='image' onChange={(e) => {
                             setEmployee({ ...employee, image: e.target.files[0] })
                         }} className='form-control rounded-0' />
                     </div>
