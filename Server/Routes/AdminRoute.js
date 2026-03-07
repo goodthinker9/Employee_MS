@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt  from'bcrypt'
 import multer from 'multer'
 import path from 'path'
+import db from "../utils/db.js"
 const router=express.Router()
 
 router.post('/adminlogin',(req,res)=>{
@@ -30,9 +31,6 @@ router.get('/category',(req,res)=>{
             return res.json({Status:true,Result:result})
     })
 })
-
-
-
 
 router.post('/add_category',(req,res)=>{
     const sql="INSERT INTO category (`name`) VALUES(?)"
@@ -89,6 +87,45 @@ router.post('/add_employee',upload.single('image'),
         })
      })
     })
+router.get('/employee',(req,res)=>{
+    const sql="SELECT * FROM employee";
+    con.query(sql,(err,result)=>{
+   if(err) return res.json({loginStatus:false,Error:"query error"})
+            return res.json({Status:true,Result:result})
+    })
+})
+
+router.get('/employee/:id',(req,res)=>{
+    const id=req.params.id;
+    const sql="SELECT * FROM employee WHERE id=?";
+    con.query(sql,[id],(err,result)=>{
+   if(err) return res.json({loginStatus:false,Error:"query error"})
+            return res.json({Status:true,Result:result})
+    })
+})
+router.put('/edit_employee/:id',(req,res)=>{
+    const id = req.params.id;
+
+    const sql = `UPDATE employee 
+                 SET name=?, email=?, salary=?, address=?, category_id=? 
+                 WHERE id=?`;
+
+    const values = [
+        req.body.name,
+        req.body.email,
+        req.body.salary,
+        req.body.address,
+        req.body.category_id,
+        id
+    ];
+
+    db.query(sql,[...values] , (err,result)=>{
+        if(err) return res.json({Status:false, Error:"Query Error"});
+        return res.json({Status:true});
+    })
+})
+
+// con.query(sql,[req.body.name,req.body.email,req.body.salary,req.body.name,req.body.name],(err,result)=>{
 
 
 export {router as adminRouter}
