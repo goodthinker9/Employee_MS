@@ -2,12 +2,12 @@ import axios from 'axios'
 import React from 'react'
 import { useEffect } from 'react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 
 function Employee() {
 
   const[employee,setEmployee]= useState([])
-
+  const navigate=useNavigate
   useEffect(()=>{
     axios.get("http://localhost:3001/auth/employee")
     .then(result=>{
@@ -18,6 +18,18 @@ function Employee() {
     }
     }).catch(err => console.log(err))
   },[])
+
+const handleDelete = (id)=>{
+  axios.delete('http://localhost:3001/auth/delete_employee/' + id)
+  .then(result => {
+    if(result.data.Status){
+      window.location.reload()
+    }else{
+      alert(result.data.Error)
+    }
+  })
+  .catch(err => console.log(err))
+}
 
   return (
     <div>
@@ -41,7 +53,7 @@ function Employee() {
           <tbody>
             {
               employee.map(e=>(
-                <tr>
+                <tr key={e.id}>
                   <td>
                     {e.name}
                   </td>
@@ -59,7 +71,7 @@ function Employee() {
                   </td>
                   <td>
                     <Link to={`/dashbord/edit_employee/` +e.id} className='btn btn-info btn-sm me-2'>Edit</Link>
-                    <button className='btn btn-warning btn-sm'>Delete</button>
+                    <button className='btn btn-warning btn-sm' onClick={()=>handleDelete(e.id)}>Delete</button>
                   </td>
                 </tr>
               ))

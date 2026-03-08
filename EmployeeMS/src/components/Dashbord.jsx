@@ -1,7 +1,18 @@
 import React from 'react'
-import { Link, Outlet } from 'react-router-dom'
+import { Link, Outlet, useNavigate } from 'react-router-dom'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import axios from 'axios';
 function Dashbord() {
+    const navigate =useNavigate()
+    axios.defaults.withCredentials=true
+    const handleLogout =()=>{
+       axios.get('http://localhost:3001/auth/Logout')
+       .then(result =>{
+        if(result.data.Status){
+            navigate('/adminLogin')
+        }
+       })
+    }
   return (
     <div className='container-fluid vh-100'>
         <div className='row flex-nowrap vh-100'>
@@ -40,7 +51,7 @@ function Dashbord() {
                                 <span className='ms-1 d-none d-sm-inline'>Profile</span>
                             </Link>
                         </li>
-                        <li className='nav-item w-100'>
+                        <li className='nav-item w-100' onClick={handleLogout}>
                             <Link to="/dashbord" className='nav-link align-middle px-0 text-white'>
                                 <i className='fs-4 bi-box-arrow-right'></i>
                                 <span className='ms-1 d-none d-sm-inline'>Logout</span>
