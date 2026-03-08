@@ -116,16 +116,54 @@ router.put('/edit_employee/:id',(req,res)=>{
         req.body.salary,
         req.body.address,
         req.body.category_id,
-        id
+        
     ];
 
-    db.query(sql,[...values] , (err,result)=>{
+    db.query(sql,[...values,id] , (err,result)=>{
         if(err) return res.json({Status:false, Error:"Query Error"});
         return res.json({Status:true});
     })
 })
 
 // con.query(sql,[req.body.name,req.body.email,req.body.salary,req.body.name,req.body.name],(err,result)=>{
-
-
+router.delete('/delete_employee/:id',(req,res)=>{
+    const id=req.params.id;
+    const sql="delete from employee where id = ?"
+    db.query(sql,[id] , (err,result)=>{
+        if(err) return res.json({Status:false, Error:"Query Error"});
+        return res.json({Status:true});
+    })
+})
+router.get('/admin_count', (req, res) => {
+    const sql = "SELECT COUNT(id) AS admin FROM admin"; 
+    db.query(sql, (err, result) => {
+        if (err) return res.json({ Status: false, Error: err });
+        return res.json({ Status: true, Result: result }); 
+    });
+});
+router.get('/employee_count', (req, res) => {
+    const sql = "SELECT COUNT(id) AS employee FROM employee"; 
+    db.query(sql, (err, result) => {
+        if (err) return res.json({ Status: false, Error: err });
+        return res.json({ Status: true, Result: result }); 
+    });
+});
+router.get('/salary_count', (req, res) => {
+    const sql = "SELECT SUM(salary) AS salary FROM employee"; 
+    db.query(sql, (err, result) => {
+        if (err) return res.json({ Status: false, Error: err });
+        return res.json({ Status: true, Result: result }); 
+    });
+});
+router.get('/admin_records',(req,res)=>{
+    const sql="select *from admin"
+    db.query(sql, (err, result) => {
+        if (err) return res.json({ Status: false, Error: err });
+        return res.json({ Status: true, Result: result }); 
+    });
+})
+router.get('/logout',(req,res)=>{
+    res.clearCookie('token')
+    return res.json({Status:true})
+})
 export {router as adminRouter}
