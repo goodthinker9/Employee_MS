@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate,useNavigate } from "react-router-dom";
 import Login from "./components/Login";
 import Dashbord from "./components/Dashbord";
 import Home from "./components/Home";
@@ -8,30 +8,45 @@ import Profile from "./components/Profile";
 import AddCategory from "./components/AddCategory";
 import AddEmployee from "./components/AddEmployee";
 import EditEmployee from "./components/EditEmployee";
+import Start from "./components/Start";
+import EmployeeLogin from "./components/EmployeeLogin";
+import EmployeeDetail from "./components/EmployeeDetail";
+import { useEffect } from "react";
+import axios from "axios";
+import PrivateRoute from "./components/PrivateRoute";
 
 function App() {
+ 
   return (
-    <BrowserRouter>
-      <Routes>
+  <BrowserRouter>
+  <Routes>
 
-        {/* Default route */}
-        <Route path="/" element={<Navigate to="/adminLogin" />} />
+    {/* Start page */}
+    <Route path="/" element={<Start />} />
 
-        <Route path="/adminLogin" element={<Login />} />
+    <Route path="/adminLogin" element={<Login />} />
+    <Route path="/employee_login" element={<EmployeeLogin />} />
+    <Route path="/employee_detail/:id" element={
+  <PrivateRoute>
+    <EmployeeDetail />
+  </PrivateRoute>
+} />
+    <Route path="/dashbord" element={
+      <PrivateRoute>
+       <Dashbord />
+      </PrivateRoute>
+      }>
+      <Route index element={<Home />} />
+      <Route path="employee" element={<Employee />} />
+      <Route path="category" element={<Category />} />
+      <Route path="profile" element={<Profile />} />
+      <Route path="add_category" element={<AddCategory />} />
+      <Route path="add_employee" element={<AddEmployee />} />
+      <Route path="edit_employee/:id" element={<EditEmployee />} />
+    </Route>
 
-        <Route path="/dashbord" element={<Dashbord />}>
-
-          <Route path="" element={<Home />} />
-          <Route path="/dashbord/employee" element={<Employee />} />
-          <Route path="/dashbord/category" element={<Category />} />
-          <Route path="/dashbord/profile" element={<Profile />} />
-          <Route path="/dashbord/add_category" element={<AddCategory />} />
-          <Route path="/dashbord/add_employee" element={<AddEmployee />} />
-          <Route path="/dashbord/edit_employee/:id" element={<EditEmployee />} />
-        </Route>
-
-      </Routes>
-    </BrowserRouter>
+  </Routes>
+</BrowserRouter>
   );
 }
 

@@ -9,7 +9,8 @@ function Dashbord() {
        axios.get('http://localhost:3001/auth/Logout')
        .then(result =>{
         if(result.data.Status){
-            navigate('/adminLogin')
+            localStorage.removeItem("valid")
+            navigate('/')
         }
        })
     }

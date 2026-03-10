@@ -427,7 +427,11 @@
     height: 40px;
     border-radius: 50%;
 }
-
+.emp_det_image{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+}
 @media (max-width: 768px) {
     .homePage {
         padding: 20px;
