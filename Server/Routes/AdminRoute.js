@@ -13,8 +13,8 @@ router.post('/adminlogin',(req,res)=>{
         if(err) return res.json({loginStatus:false,Error:"query error"})
         if(result.length>0){
             const email=result[0].email;
-
-            const token=jwt.sign({role:"admin",email:email }, "jwt_secret_key",{expiresIn:"1d"} )
+               //role and email store in the decoded when the token verify
+            const token=jwt.sign({role:"admin",email:email,id:result[0].id}, "jwt_secret_key",{expiresIn:"1d"} )
 
             res.cookie('token',token)
             return res.json({loginStatus:true})
